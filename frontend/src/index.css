@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+body {
+    @apply m-0 bg-slate-50 text-slate-900 antialiased;
+  }
+}
+
+/* Canvas theme helpers for React Flow nodes/edges */
+@layer components {
+  .canvas-theme-dark .react-flow__node {
+    @apply text-white border-white;
+  }
+
+  .canvas-theme-darkgrey .react-flow__node {
+    @apply text-white border-white;
+  }
+
+  .canvas-theme-light .react-flow__node {
+    @apply text-slate-900 border-slate-300;
+}
+
+  .canvas-theme-beige .react-flow__node {
+    @apply text-slate-900 border-amber-400;
+  }
+}

@@ -1,0 +1,72 @@
+{
+    "id": "example-workflow-1",
+    "name": "AI Text Generation Pipeline",
+    "description": "A sample workflow demonstrating Input -> LLM -> Output chain with Gemini AI",
+    "nodes": [
+        {
+            "id": "customInput-1",
+            "type": "customInput",
+            "position": {
+                "x": 100,
+                "y": 200
+            },
+            "data": {
+                "id": "customInput-1",
+                "nodeType": "customInput",
+                "inputName": "user_query",
+                "inputType": "Text",
+                "inputValue": "Write a haiku about programming"
+            }
+        },
+        {
+            "id": "llm-1",
+            "type": "llm",
+            "position": {
+                "x": 450,
+                "y": 150
+            },
+            "data": {
+                "id": "llm-1",
+                "nodeType": "llm",
+                "model": "gemini-2.5-flash",
+                "temperature": "0.8",
+                "maxTokens": "500",
+                "systemPrompt": "You are a creative writer who specializes in poetry and creative text.",
+                "userPrompt": "{{input}}"
+            }
+        },
+        {
+            "id": "customOutput-1",
+            "type": "customOutput",
+            "position": {
+                "x": 800,
+                "y": 200
+            },
+            "data": {
+                "id": "customOutput-1",
+                "nodeType": "customOutput",
+                "outputName": "generated_poem",
+                "outputType": "Text",
+                "outputValue": "{{value}}"
+            }
+        }
+    ],
+    "edges": [
+        {
+            "id": "edge-1",
+            "source": "customInput-1",
+            "target": "llm-1",
+            "sourceHandle": "customInput-1-value",
+            "targetHandle": "llm-1-prompt"
+        },
+        {
+            "id": "edge-2",
+            "source": "llm-1",
+            "target": "customOutput-1",
+            "sourceHandle": "llm-1-response",
+            "targetHandle": "customOutput-1-value"
+        }
+    ],
+    "createdAt": "2026-02-07T00:00:00Z",
+    "updatedAt": "2026-02-07T00:00:00Z"
+}
